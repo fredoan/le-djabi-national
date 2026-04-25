@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Djabi National — Expert Digital & Entrepreneur Béninois</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Josefin+Sans:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #C9A227;
+      --gold-light: #F0C040;
+      --gold-pale: #FBF0CC;
+      --cream: #FDF6E3;
+      --ivory: #FEFBF3;
+      --amber: #D4881A;
+      --green: #1A6B40;
+      --green-dark: #0D3D22;
+      --brown: #2C1810;
+      --text: #3A2410;
+      --text-light: #6B4C30;
+      --white: #FFFFFF;
+      --shadow-gold: 0 8px 40px rgba(201,162,39,0.25);
+      --shadow-deep: 0 20px 60px rgba(44,24,16,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Josefin Sans', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ===== CUSTOM CURSOR ===== */
+    .cursor {
+      position: fixed; width: 12px; height: 12px;
+      background: var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.3s, height 0.3s, background 0.3s;
+      mix-blend-mode: multiply;
+    }
+    .cursor-follower {
+      position: fixed; width: 36px; height: 36px;
+      border: 2px solid var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.3s ease, width 0.3s, height 0.3s, opacity 0.3s;
+      opacity: 0.6;
+    }
+    body:hover .cursor { opacity: 1; }
+
+    /* ===== INTRO LOADER ===== */
+    #loader {
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg, #0D3D22 0%, #1A6B40 40%, #0D3D22 100%);
+      z-index: 9990;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 8vw, 7rem);
+      color: var(--gold);
+      text-shadow: 0 0 40px rgba(201,162,39,0.6);
+      animation: loaderPulse 1.5s ease-in-out infinite;
+      letter-spacing: 4px;
+    }
+    .loader-sub {
+      font-family: 'Josefin Sans', sans-serif;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 6px;
+      font-size: 0.7rem;
+      margin-top: 1rem;
+      text-transform: uppercase;
+      animation: fadeSlideUp 1s ease 0.5s both;
+    }
+    .loader-bar {
+      width: 200px; height: 2px;
+      background: rgba(255,255,255,0.15);
+      margin-top: 2.5rem; border-radius: 10px; overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      border-radius: 10px;
+      animation: loaderFill 2.2s ease forwards;
+    }
+    .loader-particles {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+    }
+    .loader-particles span {
+      position: absolute; width: 4px; height: 4px;
+      background: var(--gold); border-radius: 50%; opacity: 0.4;
+      animation: particle 3s ease-in-out infinite;
+    }
+
+    @keyframes loaderPulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.03); }
+    }
+    @keyframes loaderFill { to { width: 100%; } }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes particle {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.1; }
+      100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000; padding: 1.2rem 4%;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.4s ease;
+      background: transparent;
+    }
+    nav.scrolled {
+      background: rgba(253,246,227,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px rgba(201,162,39,0.15);
+      padding: 0.8rem 4%;
+    }
+    .nav-logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem; color: var(--white);
+      text-decoration: none; letter-spacing: 2px;
+      transition: color 0.3s;
+    }
+    nav.scrolled .nav-logo { color: var(--green); }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.9); text-decoration: none;
+      font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+      font-weight: 600; transition: color 0.3s;
+      position: relative; padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    nav.scrolled .nav-links a { color: var(--text); }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold); color: var(--white) !important;
+      padding: 0.6rem 1.5rem; border-radius: 2px;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--amber); transform: translateY(-2px); }
+    .nav-cta::after { display: none !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 26px; height: 2px; background: var(--white); transition: 0.3s; display: block; }
+    nav.scrolled .hamburger span { background: var(--text); }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh; position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      background: linear-gradient(145deg, var(--green-dark) 0%, var(--green) 55%, #2D8A58 100%);
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0; opacity: 0.06;
+      background-image:
+        repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+      background-size: 30px 30px;
+    }
+    .hero-bg-glow {
+      position: absolute; top: -30%; right: -10%;
+      width: 70vw; height: 100vh;
+      background: radial-gradient(ellipse at center, rgba(201,162,39,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-bg-glow2 {
+      position: absolute; bottom: -20%; left: -10%;
+      width: 50vw; height: 70vh;
+      background: radial-gradient(ellipse at center, rgba(240,192,64,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 8rem 6% 4rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center; width: 100%;
+    }
+    .hero-text { animation: fadeSlideLeft 1s ease 2.5s both; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,162,39,0.2);
+      border: 1px solid rgba(201,162,39,0.5);
+      color: var(--gold-light); font-size: 0.65rem;
+      letter-spacing: 4px; text-transform: uppercase;
+      padding: 0.4rem 1.2rem; border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      color: var(--white); line-height: 1.0;
+      font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .hero-name span {
+      color: var(--gold-light);
+      display: block; font-style: italic;
+      font-size: 0.7em;
+    }
+    .hero-tagline {
+      font-size: 0.85rem; letter-spacing: 3px;
+      color: rgba(255,255,255,0.65); text-transform: uppercase;
+      margin: 1.5rem 0 2rem;
+      border-left: 3px solid var(--gold); padding-left: 1rem;
+      line-height: 1.8;
+    }
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin: 2.5rem 0;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 700;
+      color: var(--gold-light); line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.6rem; letter-spacing: 2px;
+      color: rgba(255,255,255,0.5); text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+    .btn-primary {
+      display: inline-block; padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: var(--white); text-decoration: none;
+      font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+      font-weight: 700; border-radius: 2px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 8px 30px rgba(201,162,39,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(201,162,39,0.5);
+    }
+    .btn-outline {
+      display: inline-block; padding: 1rem 2.5rem;
+      border: 2px solid rgba(255,255,255,0.4);
+      color: var(--white); text-decoration: none;
+      font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+      font-weight: 600; border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold-light); color: var(--gold-light);
+      background: rgba(201,162,39,0.1);
+    }
+
+    /* Hero image side */
+    .hero-visual {
+      position: relative; display: flex; justify-content: center;
+      animation: fadeSlideRight 1s ease 2.8s both;
+    }
+    .hero-photo-wrap {
+      position: relative; width: 380px; max-width: 90%;
+    }
+    .hero-photo-frame {
+      position: absolute; inset: -15px; border: 2px solid rgba(201,162,39,0.3);
+      border-radius: 4px; transform: rotate(3deg);
+    }
+    .hero-photo-frame2 {
+      position: absolute; inset: -30px; border: 1px solid rgba(201,162,39,0.15);
+      border-radius: 4px; transform: rotate(-2deg);
+    }
+    .hero-img {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+      border-radius: 4px; position: relative; z-index: 2;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+      transition: transform 0.5s ease;
+    }
+    .hero-img:hover { transform: scale(1.02); }
+    .hero-gold-bar {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 80px; height: 120px;
+      background: linear-gradient(to bottom, var(--gold), var(--amber));
+      border-radius: 2px; z-index: 1; opacity: 0.6;
+    }
+    .hero-gold-dot {
+      position: absolute; top: -20px; left: -20px;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: var(--gold-pale); opacity: 0.15;
+      animation: pulse 3s ease infinite;
+    }
+
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      color: rgba(255,255,255,0.5); font-size: 0.6rem;
+      letter-spacing: 3px; text-transform: uppercase; z-index: 2;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      margin-top: 8px; animation: scrollLine 2s ease infinite;
+    }
+
+    @keyframes fadeSlideLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeSlideRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: 0.15; }
+      50% { transform: scale(1.3); opacity: 0.25; }
+    }
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ===== DIVIDER ===== */
+    .gold-divider {
+      display: flex; align-items: center; gap: 1.5rem;
+      margin: 0 auto 3rem; width: fit-content;
+    }
+    .gold-divider::before, .gold-divider::after {
+      content: ''; width: 80px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .gold-divider span {
+      color: var(--gold); font-size: 1.2rem;
+    }
+
+    /* ===== SECTIONS COMMON ===== */
+    section { padding: 6rem 6%; }
+    .section-label {
+      font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--gold); font-weight: 700; margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.15; font-weight: 700;
+      color: var(--text);
+    }
+    .section-title em { color: var(--green); font-style: italic; }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--cream); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center; margin-top: 3rem;
+    }
+    .about-photos {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; position: relative;
+    }
+    .about-photo {
+      border-radius: 4px; overflow: hidden;
+      box-shadow: var(--shadow-deep);
+      transition: transform 0.4s ease, box-shadow 0.4s;
+    }
+    .about-photo:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 30px 60px rgba(44,24,16,0.2);
+    }
+    .about-photo img {
+      width: 100%; height: 220px; object-fit: cover; display: block;
+    }
+    .about-photo:first-child {
+      grid-column: 1/3; height: auto;
+    }
+    .about-photo:first-child img { height: 280px; }
+    .about-gold-accent {
+      position: absolute; left: -20px; top: 40%;
+      width: 4px; height: 60px;
+      background: linear-gradient(to bottom, var(--gold), var(--amber));
+      border-radius: 2px;
+    }
+
+    .about-text .section-label { margin-top: 0; }
+    .about-desc {
+      font-size: 1rem; line-height: 1.9;
+      color: var(--text-light); margin: 1.5rem 0;
+    }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 2rem 0; }
+    .tag {
+      background: rgba(26,107,64,0.08);
+      border: 1px solid rgba(26,107,64,0.2);
+      color: var(--green); padding: 0.4rem 1rem;
+      font-size: 0.65rem; letter-spacing: 2px;
+      text-transform: uppercase; border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .tag:hover {
+      background: var(--green); color: var(--white);
+    }
+    .about-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-style: italic;
+      color: var(--green); border-left: 3px solid var(--gold);
+      padding-left: 1.5rem; margin: 2rem 0;
+      line-height: 1.6;
+    }
+
+    /* ===== SERVICES ===== */
+    #services { background: var(--ivory); }
+    .services-header { text-align: center; margin-bottom: 4rem; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: var(--white); border-radius: 4px;
+      padding: 2.5rem; position: relative; overflow: hidden;
+      border: 1px solid rgba(201,162,39,0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s, border-color 0.4s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-gold);
+      border-color: rgba(201,162,39,0.4);
+    }
+    .service-icon {
+      font-size: 2.2rem; margin-bottom: 1.2rem;
+      display: block; transition: transform 0.3s;
+    }
+    .service-card:hover .service-icon { transform: scale(1.1) rotate(-5deg); }
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--text); margin-bottom: 0.8rem;
+    }
+    .service-desc {
+      font-size: 0.85rem; color: var(--text-light);
+      line-height: 1.8;
+    }
+    .service-num {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; color: rgba(201,162,39,0.08);
+      font-weight: 700; line-height: 1;
+    }
+
+    /* ===== COMPANIES ===== */
+    #companies {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      position: relative; overflow: hidden;
+    }
+    #companies::before {
+      content: ''; position: absolute; inset: 0;
+      opacity: 0.05;
+      background-image: repeating-linear-gradient(0deg, var(--gold-light) 0, var(--gold-light) 1px, transparent 0, transparent 40px),
+        repeating-linear-gradient(90deg, var(--gold-light) 0, var(--gold-light) 1px, transparent 0, transparent 40px);
+    }
+    #companies .section-title { color: var(--white); }
+    #companies .section-label { color: var(--gold-light); }
+    .companies-header { text-align: center; margin-bottom: 4rem; position: relative; }
+    .companies-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2rem; position: relative;
+    }
+    .company-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,162,39,0.3);
+      border-radius: 4px; padding: 3rem 2.5rem;
+      backdrop-filter: blur(10px);
+      transition: all 0.4s ease; position: relative; overflow: hidden;
+    }
+    .company-card::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 0;
+      background: rgba(201,162,39,0.08);
+      transition: height 0.4s ease;
+    }
+    .company-card:hover::after { height: 100%; }
+    .company-card:hover {
+      border-color: var(--gold); transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .company-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; color: var(--gold-light);
+      font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .company-tagline {
+      font-size: 0.65rem; letter-spacing: 3px;
+      color: rgba(255,255,255,0.5); text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .company-desc {
+      font-size: 0.9rem; color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+    }
+    .company-icon {
+      font-size: 2.5rem; margin-bottom: 1.5rem; display: block;
+      position: relative; z-index: 1;
+    }
+
+    /* ===== GALLERY ===== */
+    #gallery { background: var(--cream); }
+    .gallery-header { text-align: center; margin-bottom: 3rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+    .gallery-item {
+      overflow: hidden; border-radius: 4px; position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:first-child {
+      grid-column: 1/3; grid-row: 1/3;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; min-height: 220px;
+      object-fit: cover; display: block;
+      transition: transform 0.6s ease;
+    }
+    .gallery-item:first-child img { min-height: 460px; }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,61,34,0.7) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.4s;
+      display: flex; align-items: flex-end; padding: 1.5rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay-text {
+      color: var(--gold-light); font-size: 0.65rem;
+      letter-spacing: 3px; text-transform: uppercase; font-weight: 700;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      background: var(--ivory);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 600px;
+      padding: 0;
+    }
+    .contact-left {
+      background: linear-gradient(145deg, var(--green-dark), var(--green));
+      padding: 6rem; position: relative; overflow: hidden;
+    }
+    .contact-left::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 20%, rgba(201,162,39,0.15) 0%, transparent 60%);
+    }
+    .contact-left .section-label { color: var(--gold-light); }
+    .contact-left .section-title { color: var(--white); }
+    .contact-info { margin-top: 3rem; display: flex; flex-direction: column; gap: 2rem; }
+    .contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .contact-item-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(201,162,39,0.2); border: 1px solid rgba(201,162,39,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+      transition: background 0.3s;
+    }
+    .contact-item:hover .contact-item-icon { background: var(--gold); }
+    .contact-item-label {
+      font-size: 0.6rem; letter-spacing: 2px;
+      color: rgba(255,255,255,0.5); text-transform: uppercase; margin-bottom: 4px;
+    }
+    .contact-item-value {
+      color: var(--white); font-size: 0.95rem; font-weight: 400;
+    }
+
+    .contact-right {
+      padding: 6rem; background: var(--white);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .contact-right .section-label { color: var(--gold); }
+    .contact-form { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label {
+      font-size: 0.65rem; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--text-light); font-weight: 600;
+    }
+    .form-group input, .form-group textarea {
+      border: 1px solid rgba(26,107,64,0.2); border-radius: 2px;
+      padding: 0.9rem 1rem; font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.9rem; background: var(--cream); color: var(--text);
+      transition: border-color 0.3s, box-shadow 0.3s; outline: none;
+      resize: vertical;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,162,39,0.1);
+    }
+    .form-group textarea { min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: var(--white); border: none; border-radius: 2px;
+      padding: 1rem 2rem; font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+      font-weight: 700; cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 6px 24px rgba(201,162,39,0.35);
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(201,162,39,0.45);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--green-dark); padding: 3rem 6%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem; color: var(--gold);
+    }
+    .footer-text {
+      font-size: 0.7rem; color: rgba(255,255,255,0.4);
+      letter-spacing: 1px; text-align: center;
+    }
+    .footer-social { display: flex; gap: 1rem; }
+    .footer-social a {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(201,162,39,0.3);
+      border-radius: 50%; display: flex;
+      align-items: center; justify-content: center;
+      color: var(--gold-light); text-decoration: none;
+      font-size: 0.9rem; transition: all 0.3s;
+    }
+    .footer-social a:hover {
+      background: var(--gold); border-color: var(--gold); color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0; transform: translateX(-40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0; transform: translateX(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* stagger children */
+    .stagger-children > * {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .stagger-children.visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.1s; }
+    .stagger-children.visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.2s; }
+    .stagger-children.visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.3s; }
+    .stagger-children.visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.4s; }
+    .stagger-children.visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.5s; }
+    .stagger-children.visible > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.6s; }
+
+    /* ===== MOBILE NAV MENU ===== */
+    .mobile-menu {
+      position: fixed; inset: 0; background: rgba(13,61,34,0.97);
+      z-index: 999; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2.5rem;
+      transform: translateX(100%); transition: transform 0.4s ease;
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a {
+      color: var(--white); text-decoration: none;
+      font-size: 1.5rem; letter-spacing: 4px;
+      text-transform: uppercase; font-weight: 300;
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold-light); }
+    .mobile-close {
+      position: absolute; top: 2rem; right: 2rem;
+      color: var(--white); font-size: 1.8rem; cursor: pointer;
+      background: none; border: none; font-family: inherit;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; gap: 3rem; padding-top: 7rem; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .companies-grid { grid-template-columns: 1fr; }
+      #contact { grid-template-columns: 1fr; }
+      .contact-left, .contact-right { padding: 4rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:first-child { grid-column: 1/3; grid-row: auto; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 4rem 5%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { gap: 1.5rem; }
+      .hero-btns { gap: 0.7rem; }
+      .btn-primary, .btn-outline { padding: 0.9rem 1.8rem; font-size: 0.65rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .contact-left, .contact-right { padding: 3rem 5%; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: 1/2; }
+      .hero-stats { gap: 1rem; }
+      .stat-num { font-size: 2rem; }
+    }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .whatsapp-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 500;
+      width: 56px; height: 56px; background: #25D366;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+      text-decoration: none; font-size: 1.5rem;
+      animation: waBounce 2s ease infinite;
+      transition: transform 0.3s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); animation: none; }
+    @keyframes waBounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* shimmer text */
+    .shimmer {
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: 200% center; } }
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/22967521953" class="whatsapp-float" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+
+  <!-- ===== INTRO LOADER ===== -->
+  <div id="loader">
+    <div class="loader-particles">
+      <span style="left:15%; animation-delay:0s; animation-duration:4s;"></span>
+      <span style="left:30%; animation-delay:0.5s; animation-duration:3.5s;"></span>
+      <span style="left:50%; animation-delay:1s; animation-duration:5s;"></span>
+      <span style="left:65%; animation-delay:0.2s; animation-duration:4.2s;"></span>
+      <span style="left:80%; animation-delay:0.8s; animation-duration:3.8s;"></span>
+      <span style="left:10%; animation-delay:1.2s; animation-duration:4.5s;"></span>
+      <span style="left:90%; animation-delay:0.3s; animation-duration:3.2s;"></span>
+    </div>
+    <div class="loader-logo">Le Djabi National</div>
+    <div class="loader-sub">Expert Digital · Entrepreneur · Bénin</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="#about" onclick="closeMobile()">À Propos</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#companies" onclick="closeMobile()">Entreprises</a>
+    <a href="#gallery" onclick="closeMobile()">Galerie</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- ===== NAV ===== -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Djabi</a>
+    <ul class="nav-links">
+      <li><a href="#about">À Propos</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#companies">Entreprises</a></li>
+      <li><a href="#gallery">Galerie</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-bg-glow"></div>
+    <div class="hero-bg-glow2"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">✦ Entrepreneur · Cotonou · Bénin ✦</div>
+        <h1 class="hero-name">
+          <span>Le Djabi</span>
+          National
+        </h1>
+        <p class="hero-tagline">
+          Expert en Digital Marketing<br>
+          &amp; Communication Web<br>
+          CEO · Empire Yetche Inc &amp; Partners
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">35K</div>
+            <div class="stat-label">Abonnés</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">13K</div>
+            <div class="stat-label">Publications</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">2+</div>
+            <div class="stat-label">Entreprises</div>
+          </div>
+        </div>
+        <div class="hero-btns">
+          <a href="#services" class="btn-primary">Découvrir mes services</a>
+          <a href="#contact" class="btn-outline">Me contacter</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-frame"></div>
+          <div class="hero-photo-frame2"></div>
+          <img src="pha.jpg" alt="Le Djabi National" class="hero-img"
+            onerror="this.style.background='linear-gradient(135deg,#1A6B40,#C9A227)';this.style.minHeight='450px';" />
+          <div class="hero-gold-bar"></div>
+          <div class="hero-gold-dot"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      Défiler
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-photos reveal-left">
+        <div class="about-gold-accent"></div>
+        <div class="about-photo">
+          <img src="phb.jpg" alt="Le Djabi National"
+            onerror="this.style.background='linear-gradient(135deg,#1A6B40,#2D8A58)';this.style.display='block';" />
+        </div>
+        <div class="about-photo">
+          <img src="phc.jpg" alt="Le Djabi National"
+            onerror="this.style.background='linear-gradient(135deg,#C9A227,#D4881A)';this.style.display='block';" />
+        </div>
+        <div class="about-photo">
+          <img src="phd.jpg" alt="Le Djabi National"
+            onerror="this.style.background='linear-gradient(135deg,#0D3D22,#1A6B40)';this.style.display='block';" />
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <div class="section-label">✦ Qui suis-je</div>
+        <h2 class="section-title">L'Homme derrière<br><em>la vision</em></h2>
+        <blockquote class="about-quote">
+          "Le digital est le nouveau terrain de jeu des entrepreneurs ambitieux."
+        </blockquote>
+        <p class="about-desc">
+          <strong>Le Djabi National</strong> est une figure incontournable de la scène entrepreneuriale et culturelle béninoise. Expert reconnu en marketing digital et communication web, il est le visionnaire derrière <strong>Empire Yetche Inc &amp; Partners</strong> et <strong>Publi∞City</strong>.
+        </p>
+        <p class="about-desc">
+          Basé à Abomey-Calavi, il rayonne bien au-delà des frontières du Bénin grâce à une présence digitale puissante et une influence culturelle significative. Sa maîtrise des réseaux sociaux et du marketing moderne lui permet d'accompagner artistes, entrepreneurs et marques vers leur plein potentiel.
+        </p>
+        <div class="about-tags">
+          <span class="tag">Marketing Digital</span>
+          <span class="tag">Communication Web</span>
+          <span class="tag">Événementiel</span>
+          <span class="tag">Branding</span>
+          <span class="tag">Influence</span>
+          <span class="tag">Entrepreneuriat</span>
+        </div>
+        <a href="#contact" class="btn-primary" style="margin-top:1rem; display:inline-block;">Travailler ensemble →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services">
+    <div class="services-header reveal">
+      <div class="section-label">✦ Ce que je propose</div>
+      <h2 class="section-title">Mes <em>Services</em></h2>
+      <div class="gold-divider" style="margin-top:1.5rem;"><span>◆</span></div>
+    </div>
+    <div class="services-grid stagger-children">
+      <div class="service-card">
+        <span class="service-icon">📱</span>
+        <div class="service-num">01</div>
+        <h3 class="service-title">Marketing Digital</h3>
+        <p class="service-desc">Stratégies digitales sur mesure pour développer votre présence en ligne, augmenter votre visibilité et transformer vos followers en clients fidèles.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🌐</span>
+        <div class="service-num">02</div>
+        <h3 class="service-title">Communication Web</h3>
+        <p class="service-desc">Création de contenu impactant, gestion des réseaux sociaux, et stratégies de communication adaptées à votre audience et votre secteur d'activité.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🎯</span>
+        <div class="service-num">03</div>
+        <h3 class="service-title">Branding & Identité</h3>
+        <p class="service-desc">Construction d'une image de marque forte et cohérente qui reflète vos valeurs, séduit votre cible et vous démarque de la concurrence.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🎪</span>
+        <div class="service-num">04</div>
+        <h3 class="service-title">Événementiel & Promotion</h3>
+        <p class="service-desc">Organisation et promotion d'événements culturels, artistiques et entrepreneuriaux à Cotonou et dans toute la sous-région ouest-africaine.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📊</span>
+        <div class="service-num">05</div>
+        <h3 class="service-title">Publicité & Ads</h3>
+        <p class="service-desc">Campagnes publicitaires ciblées sur les réseaux sociaux avec analyse de performance et optimisation continue pour un ROI maximal.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🤝</span>
+        <div class="service-num">06</div>
+        <h3 class="service-title">Conseil & Accompagnement</h3>
+        <p class="service-desc">Accompagnement personnalisé d'entrepreneurs et d'artistes dans leur développement digital et leur positionnement sur le marché africain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMPANIES ===== -->
+  <section id="companies">
+    <div class="companies-header reveal">
+      <div class="section-label">✦ Mon Écosystème</div>
+      <h2 class="section-title">Mes <em style="color:var(--gold-light);">Entreprises</em></h2>
+      <div class="gold-divider" style="margin-top:1.5rem;"><span style="color:rgba(255,255,255,0.5);">◆</span></div>
+    </div>
+    <div class="companies-grid stagger-children">
+      <div class="company-card">
+        <span class="company-icon">🏛️</span>
+        <div class="company-logo-text">Empire Yetche Inc & Partners</div>
+        <div class="company-tagline">Agence de Marketing & Communication</div>
+        <p class="company-desc">
+          Une agence de référence au Bénin, spécialisée dans le marketing digital, la communication stratégique et l'accompagnement d'entreprises vers leur transformation numérique. Nous construisons des empires digitaux durables.
+        </p>
+      </div>
+      <div class="company-card">
+        <span class="company-icon">∞</span>
+        <div class="company-logo-text">Publi∞City</div>
+        <div class="company-tagline">Solutions Publicitaires Infinies</div>
+        <p class="company-desc">
+          Une plateforme de solutions publicitaires innovantes pour les marques, artistes et entrepreneurs qui souhaitent conquérir de nouveaux marchés avec des campagnes créatives et percutantes sans frontières.
+        </p>
+      </div>
+      <div class="company-card">
+        <span class="company-icon">🍹</span>
+        <div class="company-logo-text">Le Djabi Lounge Bar</div>
+        <div class="company-tagline">Lieu Incontournable de Cotonou</div>
+        <p class="company-desc">
+          Un établissement de référence situé près du Golden Tulip à Cotonou. Un espace de vie, de networking et de culture où se croisent les personnalités influentes de la vie nocturne et artistique béninoise.
+        </p>
+      </div>
+      <div class="company-card">
+        <span class="company-icon">🎨</span>
+        <div class="company-logo-text">Production & Influence</div>
+        <div class="company-tagline">Promotion Artistique & Culturelle</div>
+        <p class="company-desc">
+          Promotion et développement de talents artistiques béninois et de la sous-région. Une vision panafricaine de la culture, du divertissement et de l'influence à l'ère numérique.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery">
+    <div class="gallery-header reveal">
+      <div class="section-label">✦ En Images</div>
+      <h2 class="section-title">Ma <em>Galerie</em></h2>
+      <div class="gold-divider" style="margin-top:1.5rem;"><span>◆</span></div>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <img src="pha.jpg" alt="Le Djabi National"
+          onerror="this.style.background='linear-gradient(135deg,#1A6B40,#C9A227)';this.style.minHeight='460px';" />
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Le Djabi National</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="phb.jpg" alt="Le Djabi National"
+          onerror="this.style.background='linear-gradient(135deg,#C9A227,#D4881A)';this.style.minHeight='220px';" />
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Vision</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="phc.jpg" alt="Le Djabi National"
+          onerror="this.style.background='linear-gradient(135deg,#0D3D22,#2D8A58)';this.style.minHeight='220px';" />
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Entrepreneur</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="phd.jpg" alt="Le Djabi National"
+          onerror="this.style.background='linear-gradient(135deg,#1B4332,#C9A227)';this.style.minHeight='220px';" />
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Culture</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="contact-left reveal-left">
+      <div class="section-label">✦ Me Retrouver</div>
+      <h2 class="section-title">Parlons de<br><em style="color:var(--gold-light);">votre projet</em></h2>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Localisation</div>
+            <div class="contact-item-value">Abomey-Calavi, Bénin</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Téléphone</div>
+            <div class="contact-item-value">+229 67 52 19 53</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📘</div>
+          <div>
+            <div class="contact-item-label">Facebook</div>
+            <div class="contact-item-value">Le Djabi National</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📸</div>
+          <div>
+            <div class="contact-item-label">Instagram</div>
+            <div class="contact-item-value">@djabi_ducoin</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">💬</div>
+          <div>
+            <div class="contact-item-label">WhatsApp</div>
+            <div class="contact-item-value">+229 67 52 19 53</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right reveal-right">
+      <div class="section-label">✦ Envoyez un message</div>
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--text); margin-top:0.5rem;">
+        Démarrons <em style="color:var(--green);">ensemble</em>
+      </h3>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Votre nom</label>
+            <input type="text" placeholder="Jean Dupont" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="jean@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Sujet</label>
+          <input type="text" placeholder="Collaboration, Projet, Service..." />
+        </div>
+        <div class="form-group">
+          <label>Votre message</label>
+          <textarea placeholder="Décrivez votre projet ou votre demande..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="alert('Merci! Votre message a été envoyé. Le Djabi National vous recontactera très bientôt.')">
+          Envoyer le message ✈
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-logo">Le Djabi National</div>
+    <div class="footer-text">
+      © 2024 Le Djabi National · Empire Yetche Inc & Partners<br>
+      Expert Digital Marketing · Cotonou, Bénin
+    </div>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/fofonational1" target="_blank" title="Facebook">f</a>
+      <a href="https://instagram.com/djabi_ducoin" target="_blank" title="Instagram">ig</a>
+      <a href="https://wa.me/22967521953" target="_blank" title="WhatsApp">wa</a>
+    </div>
+  </footer>
+
+  <script>
+    // ===== LOADER =====
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 2800);
+    });
+
+    // ===== CURSOR =====
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursorFollower');
+    let mx = 0, my = 0, fx = 0, fy = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    });
+    function followCursor() {
+      fx += (mx - fx) * 0.12; fy += (my - fy) * 0.12;
+      follower.style.left = fx + 'px'; follower.style.top = fy + 'px';
+      requestAnimationFrame(followCursor);
+    }
+    followCursor();
+
+    // hover effect on interactive elements
+    document.querySelectorAll('a, button, .service-card, .company-card, .gallery-item').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '20px'; cursor.style.height = '20px';
+        follower.style.width = '60px'; follower.style.height = '60px';
+        follower.style.opacity = '0.3';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '12px'; cursor.style.height = '12px';
+        follower.style.width = '36px'; follower.style.height = '36px';
+        follower.style.opacity = '0.6';
+      });
+    });
+
+    // ===== NAVBAR SCROLL =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ===== MOBILE MENU =====
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+    hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+    mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    function closeMobile() { mobileMenu.classList.remove('open'); }
+
+    // ===== SCROLL REVEAL =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger-children').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ===== COUNTER ANIMATION =====
+    function animateCounter(el, target, suffix = '') {
+      let start = 0;
+      const duration = 2000;
+      const step = (timestamp) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const value = Math.floor(progress * target);
+        el.textContent = value + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target + suffix;
+      };
+      requestAnimationFrame(step);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const nums = entry.target.querySelectorAll('.stat-num');
+          const vals = [35, 13, 2];
+          const suffixes = ['K', 'K', '+'];
+          nums.forEach((el, i) => animateCounter(el, vals[i], suffixes[i]));
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    const heroStats = document.querySelector('.hero-stats');
+    if (heroStats) statsObserver.observe(heroStats);
+  </script>
+</body>
+</html>
